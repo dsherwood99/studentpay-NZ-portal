@@ -7,6 +7,11 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  // The dispatch route authenticates Vercel cron with its own bearer secret.
+  if (req.nextUrl.pathname === '/api/enrolment-notifications/dispatch') {
+    return;
+  }
+
   if (!isPublicRoute(req)) {
     await auth.protect({
       unauthenticatedUrl: new URL("/sign-in", req.url).toString(),
