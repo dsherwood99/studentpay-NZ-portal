@@ -119,6 +119,7 @@ function emailLabel(status) {
   if (value === 'held') return 'Email held';
   if (value === 'ready') return 'Email ready';
   if (value === 'failed') return 'Email failed';
+  if (value === 'skipped') return 'Email skipped';
   return status ? `Email ${status}` : 'Email';
 }
 

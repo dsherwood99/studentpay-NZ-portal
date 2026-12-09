@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/enrolment-notifications/dispatch",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}

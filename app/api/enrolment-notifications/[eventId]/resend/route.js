@@ -1,11 +1,13 @@
 import { currentUser } from '@clerk/nextjs/server';
+import { resendNotification } from '../../../../../lib/enrolment-dispatch.js';
 import {
   authorisedLiveEnrolments,
+  createNotificationRuntime,
   loadNotificationSession,
   notificationHttpResponse,
+  notificationRuntimeAvailable,
   unavailableNotificationResponse,
 } from '../../../../../lib/enrolment-live.js';
-import { resendResponse } from '../../../../../lib/enrolment-notifications.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,12 +23,18 @@ export async function POST(_request, context) {
     return unavailableNotificationResponse();
   }
 
+  const runtime = notificationRuntimeAvailable(process.env)
+    ? createNotificationRuntime(process.env)
+    : {};
+
   return notificationHttpResponse(
-    resendResponse(
+    await resendNotification({
       session,
-      process.env,
-      decodeURIComponent(params.eventId || ''),
-      records,
-    ),
+      env: process.env,
+      eventId: decodeURIComponent(params.eventId || ''),
+      sourceRecords: records,
+      store: runtime.store,
+      send: runtime.send,
+    }),
   );
 }
