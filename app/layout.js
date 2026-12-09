@@ -26,7 +26,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider signInUrl="/sign-in" signUpUrl="/sign-up">
+    <ClerkProvider
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      localization={{ signIn: { start: { title: '', subtitle: '' } } }}
+    >
       <html lang="en-NZ" className={`${inter.variable} ${poppins.variable}`}>
         <body>{children}</body>
       </html>
