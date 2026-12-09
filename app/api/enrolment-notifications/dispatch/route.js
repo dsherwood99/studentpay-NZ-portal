@@ -1,15 +1,15 @@
 import {
-  authorisedLiveEnrolments,
   createNotificationRuntime,
-  loadNotificationSession,
   notificationHttpResponse,
   notificationRuntimeAvailable,
+  querySalesforceSoql,
   unavailableNotificationResponse,
 } from '../../../../lib/enrolment-live.js';
 import {
   dispatchAuthorized,
   dispatchConfirmedEnrolmentEmails,
 } from '../../../../lib/enrolment-dispatch.js';
+import { queryDispatchEnrolments } from '../../../../lib/enrolment-notifications.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,23 +29,20 @@ async function handleDispatch(request) {
   }
 
   const dryRun = new URL(request.url).searchParams.get('dryRun') === '1';
-  const session = await loadNotificationSession({
-    publicMetadata: { role: 'admin' },
-  });
   let records;
 
   try {
-    records = await authorisedLiveEnrolments(process.env, session);
+    records = await queryDispatchEnrolments({ query: querySalesforceSoql }, process.env);
   } catch (error) {
     console.error('enrolment_notifications_unavailable', error?.column || error?.message || 'QUERY_FAILED');
     return unavailableNotificationResponse();
   }
 
-  const { store, send } = createNotificationRuntime(process.env);
+  const runtime = dryRun ? {} : createNotificationRuntime(process.env);
   const results = await dispatchConfirmedEnrolmentEmails({
     records: records || [],
-    store,
-    send: dryRun ? undefined : send,
+    store: runtime.store,
+    send: runtime.send,
     env: process.env,
     dryRun,
   });
@@ -64,6 +61,9 @@ async function handleDispatch(request) {
         eventId: item.event?.eventId || item.eventId || '',
         reason: item.reason || '',
         sent: item.sent === true,
+        sendAccepted: item.sendAccepted === true,
+        deliveryPersisted: item.deliveryPersisted === true,
+        inboxReceived: item.inboxReceived ?? null,
       })),
     },
     headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
