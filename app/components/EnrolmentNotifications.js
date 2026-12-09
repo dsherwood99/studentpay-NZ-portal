@@ -156,12 +156,12 @@ function EmailStatus({ email }) {
   }
 
   return (
-    <p className="notification-email-row">
+    <span className="notification-email-row">
       <span className={`notification-chip notification-chip-email is-${emailClass(email.status)}`}>
         {emailLabel(email.status)}
       </span>
       {email.reason ? <span className="notification-email-reason">{email.reason}</span> : null}
-    </p>
+    </span>
   );
 }
 
@@ -228,7 +228,6 @@ export function NotificationList({ notifications = [], unavailable = false, prov
       <section className="notification-page" aria-label="Online enrolment notifications">
         <header className="notification-page-head">
           <div>
-            <span className="notification-kicker">Inbox</span>
             <h2>Notifications</h2>
           </div>
         </header>
@@ -241,7 +240,6 @@ export function NotificationList({ notifications = [], unavailable = false, prov
     <section className="notification-page" aria-label="Online enrolment notifications">
       <header className="notification-page-head">
         <div>
-          <span className="notification-kicker">Inbox</span>
           <h2>Notifications</h2>
           <p>Confirmed online enrolments, newest first.</p>
         </div>
@@ -261,11 +259,11 @@ export function NotificationList({ notifications = [], unavailable = false, prov
                   <span className="notification-card-meta">
                     <span>{item.planNumber}</span>
                     <time dateTime={item.activatedAt || undefined}>{when(item.activatedAt)}</time>
+                    <EmailStatus email={item.email} />
                   </span>
                 </span>
                 <span className="notification-card-open">View</span>
               </Link>
-              <EmailStatus email={item.email} />
             </li>
           );
         })}
@@ -380,12 +378,13 @@ export function EnrolmentDetail({ enrolment, adminEmail = null }) {
         <div className="enrolment-hero-copy">
           <span className="notification-marks">
             <span className="notification-chip notification-chip-provider">{enrolment.providerName || 'Provider'}</span>
-            <span className="notification-chip notification-chip-type">Enrolment confirmed</span>
             <span className="notification-chip notification-chip-status">{enrolment.providerStatus || 'Confirmed'}</span>
           </span>
           <h2>{enrolment.courseName || 'New Online Enrolment Confirmed'}</h2>
-          <p className="enrolment-plan">{enrolment.planNumber || 'Plan unavailable'}</p>
-          <p className="enrolment-when">Completed {displayValue(enrolment.completedAt)}</p>
+          <div className="enrolment-detail-meta">
+            <span className="enrolment-plan">{enrolment.planNumber || 'Plan unavailable'}</span>
+            <span className="enrolment-when">Completed {displayValue(enrolment.completedAt)}</span>
+          </div>
         </div>
         <div className="enrolment-actions">
           <button

@@ -1570,20 +1570,20 @@ button {
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, var(--brand-border));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 35%, var(--brand-border));
   border-radius: 50%;
-  background: var(--purple-soft);
-  color: var(--brand-accent-dark);
+  background: var(--brand-surface);
+  color: var(--brand-primary-dark);
   cursor: pointer;
 }
 
 .notification-bell-button:hover {
-  background: var(--brand-accent-light);
-  border-color: var(--brand-accent);
+  background: var(--brand-surface);
+  border-color: var(--brand-primary);
 }
 
 .notification-bell-button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 45%, transparent);
   outline-offset: 3px;
 }
 
@@ -1601,7 +1601,7 @@ button {
   padding: 0 5px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -1618,10 +1618,10 @@ button {
   width: min(360px, calc(100vw - 32px));
   margin-top: 10px;
   padding: 10px;
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 22%, var(--brand-border));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, var(--brand-border));
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 16px 40px rgba(76, 63, 181, 0.16);
+  box-shadow: var(--shadow-elevated);
 }
 
 .notification-menu-empty {
@@ -1655,23 +1655,23 @@ button {
 }
 
 .notification-menu a.is-unread {
-  background: var(--purple-soft);
-  border-color: color-mix(in srgb, var(--brand-accent) 24%, transparent);
+  background: var(--brand-surface);
+  border-color: color-mix(in srgb, var(--brand-primary) 24%, transparent);
 }
 
 .notification-menu a:hover,
 .notification-menu a:focus-visible {
-  border-color: var(--brand-accent);
+  border-color: var(--brand-primary);
   background: #fff;
   outline: none;
 }
 
 .notification-menu a:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-accent) 35%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 35%, transparent);
 }
 
 .notification-provider {
-  color: #3c2f96;
+  color: var(--brand-primary-dark);
   font-size: 13px;
 }
 
@@ -1679,7 +1679,7 @@ button {
   justify-self: stretch;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
   font-weight: 700;
   text-align: center;
@@ -1687,11 +1687,11 @@ button {
 }
 
 .notification-menu .notification-view-all:hover {
-  background: #3d31a4;
+  background: var(--brand-primary-dark);
 }
 
 .notification-menu .notification-view-all:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--brand-accent) 50%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 50%, transparent);
   outline-offset: 3px;
 }
 
@@ -1705,32 +1705,19 @@ button {
 .enrolment-detail .enrolment-hero,
 .enrolment-detail .enrolment-section,
 .notification-empty {
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 18%, var(--brand-border));
-  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 18%, var(--brand-border));
+  border-radius: var(--radius-panel);
   background: #fff;
-  box-shadow: 0 10px 28px rgba(60, 47, 150, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .notification-page-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding: 22px 24px;
-  background:
-    linear-gradient(135deg, rgba(139, 121, 241, 0.16), rgba(255, 255, 255, 0.2) 42%),
-    #fff;
-}
-
-.notification-kicker {
-  display: block;
-  margin-bottom: 6px;
-  color: #4c3fb5;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
 }
 
 .notification-page-head h2,
@@ -1742,7 +1729,7 @@ button {
 }
 
 .notification-page-head h2 {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(24px, 3vw, 30px);
   font-weight: 600;
 }
 
@@ -1763,7 +1750,7 @@ button {
 }
 
 .notification-unread-total.has-unread {
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
 }
 
@@ -1775,48 +1762,48 @@ button {
 
 .notification-list {
   display: grid;
-  gap: 14px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .notification-list li {
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 16%, var(--brand-border));
-  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 16%, var(--brand-border));
+  border-radius: var(--radius-panel);
   background: #fff;
-  box-shadow: 0 8px 24px rgba(60, 47, 150, 0.05);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
 .notification-list li.is-unread {
-  background: linear-gradient(90deg, #4c3fb5 0 5px, #fcfbff 5px);
-  border-color: color-mix(in srgb, var(--brand-accent) 42%, var(--brand-border));
+  background: var(--brand-surface);
+  border-inline-start: 3px solid var(--brand-primary);
 }
 
 .notification-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 18px 20px 16px 22px;
+  gap: 12px;
+  padding: 10px 14px;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 
 .notification-card:hover {
-  background: color-mix(in srgb, var(--purple-soft) 70%, #fff);
+  background: color-mix(in srgb, var(--brand-surface) 70%, #fff);
 }
 
 .notification-card:focus-visible {
-  outline: 3px solid #4c3fb5;
+  outline: 3px solid var(--brand-primary);
   outline-offset: -3px;
 }
 
 .notification-card-copy {
   display: grid;
-  gap: 8px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -1829,8 +1816,8 @@ button {
 .notification-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 26px;
-  padding: 3px 10px;
+  min-height: 20px;
+  padding: 2px 7px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
@@ -1838,19 +1825,19 @@ button {
 }
 
 .notification-chip-provider {
-  background: #efeaff;
-  color: #3c2f96;
+  background: var(--brand-surface);
+  color: var(--brand-primary-dark);
 }
 
 .notification-chip-type,
 .notification-chip-status {
-  background: #f4f1ff;
-  color: #4c3fb5;
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 28%, transparent);
+  background: var(--brand-surface);
+  color: var(--brand-primary);
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 28%, transparent);
 }
 
 .notification-chip-read.is-unread {
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
 }
 
@@ -1879,7 +1866,7 @@ button {
 .notification-card-title {
   color: var(--brand-text);
   font-family: var(--font-heading), Poppins, sans-serif;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.25;
@@ -1888,28 +1875,29 @@ button {
 .notification-card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  align-items: center;
+  gap: 3px 12px;
   color: var(--brand-muted);
   font-size: 14px;
 }
 
-.notification-card-meta span {
-  color: #3c2f96;
+.notification-card-meta > span:first-child {
+  color: var(--brand-primary-dark);
   font-weight: 700;
 }
 
 .notification-card-open {
   flex: none;
-  padding: 8px 14px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: #efeaff;
-  color: #3c2f96;
+  background: var(--brand-surface);
+  color: var(--brand-primary-dark);
   font-size: 13px;
   font-weight: 700;
 }
 
 .notification-card:hover .notification-card-open {
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
 }
 
@@ -1917,9 +1905,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: 4px 8px;
   margin: 0;
-  padding: 0 20px 16px 22px;
 }
 
 .notification-email-reason {
@@ -1930,7 +1917,7 @@ button {
 .notification-back {
   display: inline-flex;
   margin-bottom: 12px;
-  color: #4c3fb5;
+  color: var(--brand-primary);
   font-weight: 700;
   text-decoration: none;
 }
@@ -1940,25 +1927,23 @@ button {
 }
 
 .notification-back:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 45%, transparent);
   outline-offset: 3px;
   border-radius: 8px;
 }
 
 .enrolment-detail .enrolment-hero {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px;
-  background:
-    linear-gradient(145deg, rgba(139, 121, 241, 0.2), rgba(255, 255, 255, 0.4) 48%),
-    #fff;
+  gap: 14px;
+  padding: 16px;
+  background: var(--brand-background);
 }
 
 .enrolment-detail .enrolment-hero .enrolment-actions {
-  flex: none;
-  align-items: flex-end;
+  flex: 0 1 auto;
+  align-items: center;
   margin: 0;
   padding: 0;
   border: 0;
@@ -1968,17 +1953,29 @@ button {
 
 .enrolment-detail .enrolment-hero h2 {
   max-width: 920px;
-  margin-top: 14px;
-  font-size: clamp(28px, 3vw, 40px);
+  margin-top: 7px;
+  font-size: clamp(23px, 3vw, 30px);
   font-weight: 600;
   line-height: 1.15;
 }
 
+.enrolment-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.enrolment-detail-meta .enrolment-when {
+  margin: 0;
+  font-size: 13px;
+}
+
 .enrolment-plan {
-  margin: 12px 0 0;
-  color: #3c2f96;
+  color: var(--brand-primary-dark);
   font-family: var(--font-heading), Poppins, sans-serif;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
@@ -1986,12 +1983,12 @@ button {
 .enrolment-detail .enrolment-sections {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .enrolment-detail .enrolment-section {
-  padding: 18px 20px 8px;
+  padding: 14px 16px;
 }
 
 .enrolment-detail .enrolment-section:last-child {
@@ -1999,8 +1996,8 @@ button {
 }
 
 .enrolment-detail .enrolment-section h3 {
-  margin-bottom: 12px;
-  color: #3c2f96;
+  margin-bottom: 8px;
+  color: var(--brand-primary-dark);
   font-size: 16px;
   font-weight: 600;
 }
@@ -2008,23 +2005,23 @@ button {
 .enrolment-detail .enrolment-section dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
+  gap: 8px 16px;
   margin: 0;
 }
 
 .enrolment-detail .enrolment-section dt {
   color: var(--brand-muted);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
 }
 
 .enrolment-detail .enrolment-section dd {
-  margin: 4px 0 12px;
+  margin: 2px 0 0;
   color: var(--brand-text);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -2033,17 +2030,17 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
 }
 
 .notification-download,
 .notification-resend {
   display: inline-flex;
-  min-height: 46px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
+  padding: 8px 12px;
   border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -2051,9 +2048,9 @@ button {
 
 .notification-download {
   border: 0;
-  background: #4c3fb5;
+  background: var(--brand-primary);
   color: #fff;
-  box-shadow: 0 8px 18px rgba(76, 63, 181, 0.28);
+  box-shadow: var(--shadow-card);
 }
 
 .notification-download svg {
@@ -2062,12 +2059,12 @@ button {
 }
 
 .notification-download:hover {
-  background: #3d31a4;
+  background: var(--brand-primary-dark);
 }
 
 .notification-download:focus-visible,
 .notification-resend:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--brand-accent) 55%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--brand-primary) 55%, transparent);
   outline-offset: 3px;
 }
 
@@ -2078,13 +2075,13 @@ button {
 }
 
 .notification-resend {
-  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, var(--brand-border));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 35%, var(--brand-border));
   background: #fff;
-  color: #3c2f96;
+  color: var(--brand-primary-dark);
 }
 
 .notification-resend:hover {
-  background: var(--purple-soft);
+  background: var(--brand-surface);
 }
 
 .notification-email-panel {
@@ -2094,18 +2091,16 @@ button {
   gap: 10px 12px;
 }
 
-.notification-email-panel .notification-email-row {
-  padding: 0;
-}
-
 @media (max-width: 800px) {
   .notification-page,
   .enrolment-detail {
     width: min(1440px, calc(100% - 24px));
   }
 
-  .notification-page-head,
-  .notification-card,
+  .notification-card-meta .notification-email-row {
+    flex-basis: 100%;
+  }
+
   .enrolment-detail .enrolment-hero,
   .enrolment-detail .enrolment-actions {
     align-items: stretch;
