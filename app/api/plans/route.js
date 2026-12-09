@@ -1,12 +1,16 @@
-import { currentUser } from '@clerk/nextjs/server';
+import { auth, currentUser } from '@clerk/nextjs/server';
 import { resolveProviderScope } from '../../../lib/provider-scope.js';
 import { buildPlansSoql, mapOpportunityToPlan } from '../../../lib/plans-map.js';
 import {
   fetchAllSalesforceRecords,
   getSalesforceToken,
 } from '../../../lib/salesforce.js';
+import {
+  missingClerkSessionToken,
+  providerApiHeaders,
+} from '../../lib/enrolment-auth.mjs';
 
-async function sandboxPlans({ user, providerName }) {
+async function sandboxPlans({ user, providerName, sessionToken }) {
   const apiBase = String(process.env.STUDENTPAY_API_BASE_URL || "").replace(/\/$/, "");
   const apiKey = String(process.env.PORTAL_ENROLMENT_API_KEY || "");
 
@@ -23,6 +27,19 @@ async function sandboxPlans({ user, providerName }) {
     );
   }
 
+  if (missingClerkSessionToken(sessionToken)) {
+    return Response.json(
+      {
+        success: false,
+        count: 0,
+        plans: [],
+        environment: "sandbox",
+        error: "You must be signed in.",
+      },
+      { status: 401 }
+    );
+  }
+
   const agentName = [user.firstName, user.lastName].filter(Boolean).join(" ");
   const email = String(user.primaryEmailAddress?.emailAddress || "")
     .trim()
@@ -32,13 +49,15 @@ async function sandboxPlans({ user, providerName }) {
 
   try {
     upstream = await fetch(`${apiBase}/v1/provider/plans`, {
-      headers: {
-        "x-studentpay-portal-enrolment-key": apiKey,
-        "x-studentpay-provider-name": providerName,
-        "x-studentpay-agent-email": email,
-        "x-studentpay-agent-name": agentName,
-        "x-studentpay-agent-user-id": user.id,
-      },
+      headers: providerApiHeaders({
+        sessionToken,
+        apiKey,
+        providerName,
+        agentEmail: email,
+        agentName,
+        userId: user.id,
+        json: false,
+      }),
       cache: "no-store",
     });
   } catch {
@@ -86,6 +105,8 @@ async function sandboxPlans({ user, providerName }) {
 export async function GET() {
   try {
     const user = await currentUser();
+    const { getToken } = await auth();
+    const sessionToken = await getToken();
     const scope = resolveProviderScope(user);
 
     if (!scope.ok) {
@@ -110,7 +131,11 @@ export async function GET() {
     }
 
     if (String(process.env.STUDENTPAY_ENV || "").toLowerCase() === "sandbox") {
-      return sandboxPlans({ user, providerName: scope.providerName });
+      return sandboxPlans({
+        user,
+        providerName: scope.providerName,
+        sessionToken,
+      });
     }
 
     const tokenData = await getSalesforceToken();
