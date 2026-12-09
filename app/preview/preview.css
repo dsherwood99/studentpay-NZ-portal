@@ -1675,7 +1675,7 @@ button {
   font-size: 13px;
 }
 
-.notification-view-all {
+.notification-menu .notification-view-all {
   justify-self: stretch;
   padding: 10px 12px;
   border-radius: 12px;
@@ -1686,11 +1686,11 @@ button {
   text-decoration: none;
 }
 
-.notification-view-all:hover {
+.notification-menu .notification-view-all:hover {
   background: #3d31a4;
 }
 
-.notification-view-all:focus-visible {
+.notification-menu .notification-view-all:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--brand-accent) 50%, transparent);
   outline-offset: 3px;
 }
