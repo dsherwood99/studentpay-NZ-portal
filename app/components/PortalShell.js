@@ -2,7 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import CollectionsChart from './CollectionsChart';
+import {
+  EnrolmentDetail,
+  NotificationBell,
+  NotificationList,
+} from './EnrolmentNotifications';
 import PlanDetailModal from './PlanDetailModal';
 import { buildPortfolioCsv } from '../../lib/portfolio-export.js';
 import { buildPortfolioSummary } from '../../lib/portfolio-summary.js';
@@ -41,6 +47,12 @@ export default function PortalShell({
   enrolmentEnabled = false,
   onNewEnrolment = null,
   enrolmentView = null,
+  section = 'dashboard',
+  notifications = [],
+  notificationsEnabled = false,
+  notificationsUnavailable = false,
+  enrolmentDetail = null,
+  notificationProviderFilter = '',
 }) {
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -183,7 +195,7 @@ export default function PortalShell({
       ) : null}
 
       <header className="preview-topbar">
-        <div className="preview-brand">
+        <Link className="preview-brand" href="/">
           <Image
             src="/brand/studentpay-nz-logo.jpg"
             alt="StudentPay NZ"
@@ -196,11 +208,18 @@ export default function PortalShell({
             <span className="preview-brand-kicker">StudentPay NZ</span>
             <span className="preview-brand-product">Provider Portal</span>
           </span>
-        </div>
+        </Link>
 
         <div className="preview-nav-spacer" />
 
         <div className="preview-user">
+          {notificationsEnabled ? (
+            <NotificationBell
+              notifications={notifications}
+              unavailable={notificationsUnavailable}
+              providerFilter={notificationProviderFilter}
+            />
+          ) : null}
           {accountSlot || (
             <span className="preview-user-placeholder" aria-hidden="true">
               DS
@@ -209,7 +228,11 @@ export default function PortalShell({
         </div>
       </header>
 
-      {enrolmentView || (
+      {enrolmentView || (section === 'notifications' ? (
+        enrolmentDetail
+          ? <EnrolmentDetail enrolment={enrolmentDetail.enrolment} adminEmail={enrolmentDetail.email} />
+          : <NotificationList notifications={notifications} unavailable={notificationsUnavailable} providerFilter={notificationProviderFilter} />
+      ) : (
       <>
       <section className="preview-hero">
         <div>
@@ -419,7 +442,7 @@ export default function PortalShell({
         />
       )}
       </>
-      )}
+      ))}
     </main>
   );
 }

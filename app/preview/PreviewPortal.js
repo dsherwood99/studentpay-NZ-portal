@@ -4,9 +4,13 @@ import { useEffect, useState } from 'react';
 import { UserButton, useUser } from '@clerk/nextjs';
 import PortalShell from '../components/PortalShell';
 import NewEnrolment from './NewEnrolment';
+import { notificationInboxState } from '../../lib/enrolment-notifications.js';
 import './preview.css';
 
-export default function PreviewPortal() {
+export default function PreviewPortal({
+  section = 'dashboard',
+  enrolmentEventId = '',
+}) {
   const { user, isLoaded: userIsLoaded } = useUser();
 
   const firstName =
@@ -27,6 +31,10 @@ export default function PreviewPortal() {
   const [needsAgentName, setNeedsAgentName] = useState(false);
   const [enrolmentOpen, setEnrolmentOpen] = useState(false);
   const [enrolmentKey, setEnrolmentKey] = useState(0);
+  const [notifications, setNotifications] = useState([]);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [notificationsUnavailable, setNotificationsUnavailable] = useState(false);
+  const [enrolmentDetail, setEnrolmentDetail] = useState(null);
 
   useEffect(() => {
     async function loadPlans() {
@@ -118,6 +126,73 @@ export default function PreviewPortal() {
     loadEnrolment();
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadNotifications() {
+      try {
+        const response = await fetch('/api/enrolment-notifications', {
+          cache: 'no-store',
+        });
+        const data = await response.json().catch(() => ({}));
+        if (cancelled) {
+          return;
+        }
+        const inbox = notificationInboxState({ ok: response.ok, data });
+        setNotificationsEnabled(inbox.enabled);
+        setNotificationsUnavailable(inbox.unavailable);
+        setNotifications(inbox.notifications);
+      } catch {
+        if (!cancelled) {
+          setNotificationsEnabled(true);
+          setNotificationsUnavailable(true);
+          setNotifications([]);
+        }
+      }
+    }
+
+    loadNotifications();
+    return () => {
+      cancelled = true;
+    };
+  }, [providerName]);
+
+  useEffect(() => {
+    if (!enrolmentEventId) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    async function loadEnrolmentDetail() {
+      try {
+        const response = await fetch(
+          `/api/enrolment-notifications/${encodeURIComponent(enrolmentEventId)}`,
+          { cache: 'no-store' },
+        );
+        const data = await response.json().catch(() => ({}));
+        if (cancelled) {
+          return;
+        }
+        if (!response.ok || !data.enrolment) {
+          setEnrolmentDetail(null);
+          return;
+        }
+        const match = notifications.find((item) => item.eventId === data.enrolment.eventId);
+        setEnrolmentDetail({ enrolment: data.enrolment, email: match?.email || null });
+      } catch {
+        if (!cancelled) {
+          setEnrolmentDetail(null);
+        }
+      }
+    }
+
+    loadEnrolmentDetail();
+    return () => {
+      cancelled = true;
+    };
+  }, [enrolmentEventId, notifications]);
+
   return (
     <PortalShell
       firstName={userIsLoaded ? firstName : ''}
@@ -129,8 +204,13 @@ export default function PreviewPortal() {
       collectionsLoading={collectionsLoading}
       collectionsError={collectionsError}
       accountSlot={<UserButton afterSignOutUrl="/sign-in" />}
-      enrolmentEnabled={enrolmentEnabled}
+      enrolmentEnabled={enrolmentEnabled && section !== 'notifications'}
       onNewEnrolment={() => setEnrolmentOpen(true)}
+      section={section}
+      notifications={notifications}
+      notificationsEnabled={notificationsEnabled}
+      notificationsUnavailable={notificationsUnavailable}
+      enrolmentDetail={section === 'notifications' && enrolmentEventId && enrolmentDetail?.enrolment?.eventId === enrolmentEventId ? enrolmentDetail : null}
       enrolmentView={
         enrolmentOpen ? (
           <NewEnrolment

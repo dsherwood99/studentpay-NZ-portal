@@ -99,6 +99,8 @@ button {
   align-items: center;
   gap: 12px;
   min-width: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
 .preview-logo {
@@ -142,6 +144,7 @@ button {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 8px;
 }
 
 .preview-user-placeholder {
@@ -1552,6 +1555,570 @@ button {
 
   .enrolment-actions .primary-button,
   .enrolment-actions .secondary-button {
+    width: 100%;
+  }
+}
+
+.notification-bell {
+  position: relative;
+  margin-right: 4px;
+}
+
+.notification-bell-button {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, var(--brand-border));
+  border-radius: 50%;
+  background: var(--purple-soft);
+  color: var(--brand-accent-dark);
+  cursor: pointer;
+}
+
+.notification-bell-button:hover {
+  background: var(--brand-accent-light);
+  border-color: var(--brand-accent);
+}
+
+.notification-bell-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  outline-offset: 3px;
+}
+
+.notification-bell-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #4c3fb5;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.notification-menu {
+  position: absolute;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 22%, var(--brand-border));
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(76, 63, 181, 0.16);
+}
+
+.notification-menu-empty {
+  margin: 0;
+  padding: 14px 8px;
+  color: var(--brand-muted);
+  text-align: center;
+}
+
+.notification-menu a {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.notification-menu-course,
+.notification-menu-meta,
+.notification-menu time {
+  overflow-wrap: anywhere;
+}
+
+.notification-menu time,
+.notification-menu-meta {
+  color: var(--brand-muted);
+  font-size: 13px;
+}
+
+.notification-menu a.is-unread {
+  background: var(--purple-soft);
+  border-color: color-mix(in srgb, var(--brand-accent) 24%, transparent);
+}
+
+.notification-menu a:hover,
+.notification-menu a:focus-visible {
+  border-color: var(--brand-accent);
+  background: #fff;
+  outline: none;
+}
+
+.notification-menu a:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-accent) 35%, transparent);
+}
+
+.notification-provider {
+  color: #3c2f96;
+  font-size: 13px;
+}
+
+.notification-view-all {
+  justify-self: stretch;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #4c3fb5;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.notification-view-all:hover {
+  background: #3d31a4;
+}
+
+.notification-view-all:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-accent) 50%, transparent);
+  outline-offset: 3px;
+}
+
+.notification-page,
+.enrolment-detail {
+  width: min(1440px, calc(100% - 48px));
+  margin: 8px auto 48px;
+}
+
+.notification-page-head,
+.enrolment-detail .enrolment-hero,
+.enrolment-detail .enrolment-section,
+.notification-empty {
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 18%, var(--brand-border));
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(60, 47, 150, 0.06);
+}
+
+.notification-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  background:
+    linear-gradient(135deg, rgba(139, 121, 241, 0.16), rgba(255, 255, 255, 0.2) 42%),
+    #fff;
+}
+
+.notification-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: #4c3fb5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.notification-page-head h2,
+.enrolment-detail .enrolment-hero h2,
+.enrolment-detail .enrolment-section h3 {
+  margin: 0;
+  font-family: var(--font-heading), Poppins, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.notification-page-head h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+}
+
+.notification-page-head p,
+.enrolment-when {
+  margin: 8px 0 0;
+  color: var(--brand-muted);
+}
+
+.notification-unread-total {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--brand-surface);
+  color: var(--brand-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notification-unread-total.has-unread {
+  background: #4c3fb5;
+  color: #fff;
+}
+
+.notification-empty {
+  padding: 48px 24px;
+  color: var(--brand-muted);
+  text-align: center;
+}
+
+.notification-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notification-list li {
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 16%, var(--brand-border));
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(60, 47, 150, 0.05);
+  overflow: hidden;
+}
+
+.notification-list li.is-unread {
+  background: linear-gradient(90deg, #4c3fb5 0 5px, #fcfbff 5px);
+  border-color: color-mix(in srgb, var(--brand-accent) 42%, var(--brand-border));
+}
+
+.notification-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px 16px 22px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.notification-card:hover {
+  background: color-mix(in srgb, var(--purple-soft) 70%, #fff);
+}
+
+.notification-card:focus-visible {
+  outline: 3px solid #4c3fb5;
+  outline-offset: -3px;
+}
+
+.notification-card-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.notification-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notification-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.notification-chip-provider {
+  background: #efeaff;
+  color: #3c2f96;
+}
+
+.notification-chip-type,
+.notification-chip-status {
+  background: #f4f1ff;
+  color: #4c3fb5;
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 28%, transparent);
+}
+
+.notification-chip-read.is-unread {
+  background: #4c3fb5;
+  color: #fff;
+}
+
+.notification-chip-read.is-read {
+  background: var(--brand-surface);
+  color: var(--brand-muted);
+}
+
+.notification-chip-email.is-sent {
+  background: #e7f8ea;
+  color: #146c36;
+}
+
+.notification-chip-email.is-pending,
+.notification-chip-email.is-ready,
+.notification-chip-email.is-held {
+  background: #fff6e8;
+  color: #8a4b00;
+}
+
+.notification-chip-email.is-failed {
+  background: #fdecec;
+  color: #9f1d1d;
+}
+
+.notification-card-title {
+  color: var(--brand-text);
+  font-family: var(--font-heading), Poppins, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.notification-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--brand-muted);
+  font-size: 14px;
+}
+
+.notification-card-meta span {
+  color: #3c2f96;
+  font-weight: 700;
+}
+
+.notification-card-open {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #efeaff;
+  color: #3c2f96;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notification-card:hover .notification-card-open {
+  background: #4c3fb5;
+  color: #fff;
+}
+
+.notification-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0 20px 16px 22px;
+}
+
+.notification-email-reason {
+  color: var(--brand-muted);
+  font-size: 13px;
+}
+
+.notification-back {
+  display: inline-flex;
+  margin-bottom: 12px;
+  color: #4c3fb5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.notification-back:hover {
+  text-decoration: underline;
+}
+
+.notification-back:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.enrolment-detail .enrolment-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  background:
+    linear-gradient(145deg, rgba(139, 121, 241, 0.2), rgba(255, 255, 255, 0.4) 48%),
+    #fff;
+}
+
+.enrolment-detail .enrolment-hero .enrolment-actions {
+  flex: none;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.enrolment-detail .enrolment-hero h2 {
+  max-width: 920px;
+  margin-top: 14px;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.enrolment-plan {
+  margin: 12px 0 0;
+  color: #3c2f96;
+  font-family: var(--font-heading), Poppins, sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.enrolment-detail .enrolment-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.enrolment-detail .enrolment-section {
+  padding: 18px 20px 8px;
+}
+
+.enrolment-detail .enrolment-section:last-child {
+  grid-column: 1 / -1;
+}
+
+.enrolment-detail .enrolment-section h3 {
+  margin-bottom: 12px;
+  color: #3c2f96;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.enrolment-detail .enrolment-section dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.enrolment-detail .enrolment-section dt {
+  color: var(--brand-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.enrolment-detail .enrolment-section dd {
+  margin: 4px 0 12px;
+  color: var(--brand-text);
+  font-size: 16px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.enrolment-detail .enrolment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.notification-download,
+.notification-resend {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notification-download {
+  border: 0;
+  background: #4c3fb5;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(76, 63, 181, 0.28);
+}
+
+.notification-download svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notification-download:hover {
+  background: #3d31a4;
+}
+
+.notification-download:focus-visible,
+.notification-resend:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--brand-accent) 55%, transparent);
+  outline-offset: 3px;
+}
+
+.notification-download:disabled,
+.notification-resend:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.notification-resend {
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 35%, var(--brand-border));
+  background: #fff;
+  color: #3c2f96;
+}
+
+.notification-resend:hover {
+  background: var(--purple-soft);
+}
+
+.notification-email-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.notification-email-panel .notification-email-row {
+  padding: 0;
+}
+
+@media (max-width: 800px) {
+  .notification-page,
+  .enrolment-detail {
+    width: min(1440px, calc(100% - 24px));
+  }
+
+  .notification-page-head,
+  .notification-card,
+  .enrolment-detail .enrolment-hero,
+  .enrolment-detail .enrolment-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .enrolment-detail .enrolment-sections,
+  .enrolment-detail .enrolment-section dl {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-download,
+  .notification-resend {
     width: 100%;
   }
 }
