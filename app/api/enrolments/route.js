@@ -1,5 +1,9 @@
-import { currentUser } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 
+import {
+  createProviderEnrolmentUpstream,
+  resolveEnrolmentActor
+} from "../../lib/enrolment-auth.mjs";
 import {
   enrolmentBodyForApi,
   portalEnrolmentAllowed
@@ -16,58 +20,13 @@ function availability(userId = "") {
   });
 }
 
-function agentFromUser(user) {
-  const first = String(user?.firstName || "").trim();
-  const last = String(user?.lastName || "").trim();
-  const combined = [first, last].filter(Boolean).join(" ");
-  return combined || String(user?.fullName || "").trim();
-}
-
-function sessionEmail(user) {
-  return String(user?.primaryEmailAddress?.emailAddress || "")
-    .trim()
-    .toLowerCase();
-}
-
 async function authorisedProvider() {
-  const user = await currentUser();
+  return resolveEnrolmentActor(await currentUser());
+}
 
-  if (!user) {
-    return {
-      ok: false,
-      status: 401,
-      error: "You must be signed in."
-    };
-  }
-
-  const role = String(user.publicMetadata?.role || "").trim();
-  const providerName = String(user.publicMetadata?.providerName || "").trim();
-
-  if (role !== "provider" || !providerName) {
-    return {
-      ok: false,
-      status: 403,
-      error: "This account is not authorised to create an enrolment."
-    };
-  }
-
-  const email = sessionEmail(user);
-
-  if (!email) {
-    return {
-      ok: false,
-      status: 403,
-      error: "This account is not authorised to create an enrolment."
-    };
-  }
-
-  return {
-    ok: true,
-    user,
-    providerName,
-    agentName: agentFromUser(user),
-    email
-  };
+async function sessionTokenFromAuth() {
+  const { getToken } = await auth();
+  return getToken();
 }
 
 export async function GET() {
@@ -151,66 +110,28 @@ export async function POST(request) {
     delete body.agent_name;
   }
 
-  const apiBase = String(process.env.STUDENTPAY_API_BASE_URL || "").replace(/\/$/, "");
-  const apiKey = String(process.env.PORTAL_ENROLMENT_API_KEY || "");
+  const result = await createProviderEnrolmentUpstream({
+    apiBase: process.env.STUDENTPAY_API_BASE_URL || "",
+    apiKey: process.env.PORTAL_ENROLMENT_API_KEY || "",
+    sessionToken: await sessionTokenFromAuth(),
+    actor: session,
+    agentName,
+    body
+  });
 
-  if (!apiKey) {
+  if (!result.ok) {
     return Response.json(
       {
         success: false,
-        error:
-          "New enrolment is not available in this environment. Use your existing enrolment form."
+        error: result.error,
+        field: result.field || null
       },
-      { status: 503 }
-    );
-  }
-
-  let upstream;
-
-  try {
-    upstream = await fetch(`${apiBase}/v1/provider/enrolments`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-studentpay-portal-enrolment-key": apiKey,
-        "x-studentpay-provider-name": session.providerName,
-        "x-studentpay-agent-email": session.email,
-        "x-studentpay-agent-name": agentName,
-        "x-studentpay-agent-user-id": session.user.id
-      },
-      body: JSON.stringify(body),
-      cache: "no-store"
-    });
-  } catch {
-    return Response.json(
-      {
-        success: false,
-        error:
-          "The enrolment could not be created. Try again, or use your existing enrolment form."
-      },
-      { status: 502 }
-    );
-  }
-
-  const payload = await upstream.json().catch(() => ({}));
-
-  if (!upstream.ok || !payload.success) {
-    const message =
-      payload?.error?.message ||
-      "The enrolment could not be created. Try again, or use your existing enrolment form.";
-
-    return Response.json(
-      {
-        success: false,
-        error: message,
-        field: payload?.error?.field || null
-      },
-      { status: upstream.status || 502 }
+      { status: result.status }
     );
   }
 
   return Response.json(
-    { success: true, enrolment: payload.enrolment },
-    { status: upstream.status }
+    { success: true, enrolment: result.enrolment },
+    { status: result.status }
   );
 }
